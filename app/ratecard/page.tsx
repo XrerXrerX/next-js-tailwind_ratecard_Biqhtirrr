@@ -96,6 +96,171 @@ function Chip({
   );
 }
 
+// ─── Brand-collab marquee ─────────────────────────────────────────────────────
+// Kontrak: SHIFT harus selalu -(100/COPIES)%. Kalau COPIES diubah tanpa SHIFT,
+// tidak ada error TypeScript maupun warning runtime — gejalanya cuma sentakan
+// halus tiap siklus, yang mudah disalahartikan sebagai masalah performa.
+// COPIES = 3 karena pill-nya kecil: 2/3 strip sudah menutupi viewport terlebar.
+const MARQUEE_COPIES = 3;
+const MARQUEE_SHIFT = `-${100 / MARQUEE_COPIES}%`;
+
+// Satu warna per brand. `soft`/`text` untuk pill biasa, `from`/`to` untuk badge
+// gradient di tier teratas.
+const BRAND_PALETTE: Record<
+  string,
+  { from: string; to: string; text: string; border: string; glow: string; glowSoft: string }
+> = {
+  rose:   { from: "#f472b6", to: "#ec4899", text: "#be185d", border: "#f9a8d4",
+            glow: "rgba(236, 72, 153, 0.35)",  glowSoft: "rgba(236, 72, 153, 0.12)" },
+  purple: { from: "#c084fc", to: "#a855f7", text: "#7e22ce", border: "#d8b4fe",
+            glow: "rgba(168, 85, 247, 0.32)",  glowSoft: "rgba(168, 85, 247, 0.12)" },
+  amber:  { from: "#fbbf24", to: "#f59e0b", text: "#b45309", border: "#fcd34d",
+            glow: "rgba(245, 158, 11, 0.32)",  glowSoft: "rgba(245, 158, 11, 0.12)" },
+  sky:    { from: "#38bdf8", to: "#0ea5e9", text: "#0369a1", border: "#7dd3fc",
+            glow: "rgba(14, 165, 233, 0.32)",  glowSoft: "rgba(14, 165, 233, 0.12)" },
+};
+
+const MIN_VIEWS = 100_000;       // di bawah ini tidak ditampilkan sama sekali
+const HIGHLIGHT_VIEWS = 200_000; // di atas ini → badge gradient penuh
+
+/** "350K++" → 350000, "1.2M" → 1200000. Dipakai untuk filter + urut menurun. */
+function viewsToNumber(views: string): number {
+  const m = views.match(/([\d.,]+)\s*([KMkm])?/);
+  if (!m) return 0;
+  const n = parseFloat(m[1].replace(",", "."));
+  if (Number.isNaN(n)) return 0;
+  const unit = m[2]?.toUpperCase();
+  return unit === "M" ? n * 1_000_000 : unit === "K" ? n * 1_000 : n;
+}
+
+type CollabItem = { brand: string; color: string; views: string; url: string; n: number };
+
+function BrandMarqueeRow({
+  items, duration, reverse,
+}: {
+  items: CollabItem[];
+  duration: number;
+  reverse: boolean;
+}) {
+  // Item memang duplikat by design, jadi indeks di dalam key itu benar di sini:
+  // daftarnya statis, tidak pernah diurut ulang atau difilter.
+  const strip = Array.from({ length: MARQUEE_COPIES }, () => items).flat();
+
+  return (
+    <div className="brand-marquee">
+      <div
+        className={`brand-marquee-track brand-marquee-track--${reverse ? "right" : "left"}`}
+        style={{ animationDuration: `${duration}s`, "--marquee-shift": MARQUEE_SHIFT } as React.CSSProperties}
+      >
+        {strip.map((it, i) => {
+          const p = BRAND_PALETTE[it.color] || BRAND_PALETTE.rose;
+          const hot = it.n > HIGHLIGHT_VIEWS;
+
+          return (
+            <div className="brand-pill-wrap" key={`${it.url}-${i}`}>
+              <a
+                className={`brand-pill${hot ? " brand-pill--hot" : ""}`}
+                href={it.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${it.brand} — ${it.views} views, buka di TikTok`}
+                style={
+                  hot
+                    ? {
+                        background: `linear-gradient(135deg, ${p.from}, ${p.to})`,
+                        border: "1px solid transparent",
+                        boxShadow: `0 6px 18px ${p.glow}`,
+                      }
+                    : {
+                        background: "rgba(255,255,255,0.88)",
+                        border: `1px solid ${p.border}`,
+                        boxShadow: `0 4px 14px ${p.glowSoft}`,
+                      }
+                }
+              >
+                {hot ? (
+                  <span style={{ color: "#fff", flexShrink: 0, display: "flex" }}>
+                    <SparkIcon size={12} />
+                  </span>
+                ) : (
+                  <Play size={11} style={{ color: p.text, flexShrink: 0 }} fill={p.text} />
+                )}
+                <span style={{ fontSize: 13, fontWeight: 700, color: hot ? "#fff" : p.text }}>
+                  {it.brand}
+                </span>
+                <span
+                  style={{
+                    width: 3,
+                    height: 3,
+                    borderRadius: 999,
+                    background: hot ? "rgba(255,255,255,0.7)" : p.border,
+                    flexShrink: 0,
+                  }}
+                />
+                <span style={{ fontSize: 13, fontWeight: 800, color: hot ? "#fff" : p.text }}>
+                  {it.views}
+                </span>
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 600,
+                    color: hot ? "rgba(255,255,255,0.85)" : T.textMuted,
+                  }}
+                >
+                  views
+                </span>
+              </a>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function BrandMarquee({ collabs }: { collabs: SiteContent["brandCollabs"] }) {
+  const flat: CollabItem[] = collabs
+    .flatMap((c) =>
+      c.videos.map((v) => ({
+        brand: c.brand,
+        color: c.color,
+        views: v.views,
+        url: v.url,
+        n: viewsToNumber(v.views),
+      }))
+    )
+    .filter((it) => it.n >= MIN_VIEWS)
+    .sort((a, b) => b.n - a.n);
+
+  // Dibagi selang-seling dari daftar yang SUDAH terurut menurun: tiap baris
+  // tetap terbaca besar → kecil, kedua baris panjangnya seimbang, dan tidak ada
+  // satu pun item yang muncul di dua baris.
+  const rowA = flat.filter((_, i) => i % 2 === 0);
+  const rowB = flat.filter((_, i) => i % 2 === 1);
+
+  // Durasi berbeda + arah berlawanan; kalau sama, dua baris terbaca sebagai
+  // satu blok bergerak.
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32 }}>
+      <p
+        style={{
+          margin: 0,
+          textAlign: "center",
+          fontSize: 11,
+          fontWeight: 700,
+          letterSpacing: "0.14em",
+          textTransform: "uppercase",
+          color: T.textMuted,
+        }}
+      >
+        Brand Collaborations
+      </p>
+      <BrandMarqueeRow items={rowA} duration={44} reverse={false} />
+      <BrandMarqueeRow items={rowB} duration={54} reverse={true} />
+    </div>
+  );
+}
+
 // ─── Cotton-candy decorative background ───────────────────────────────────────
 
 function Decorations() {
@@ -1024,6 +1189,8 @@ export default function Home() {
           {/* ── Ratecard section ── */}
           {activeSection === "ratecard" && (
             <section className="fade-up" style={{ padding: "32px 0 64px" }}>
+              <BrandMarquee collabs={content.brandCollabs} />
+
               <div style={{ textAlign: "center", marginBottom: 48 }}>
                 <h2
                   style={{

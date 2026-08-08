@@ -47,6 +47,14 @@ export type SiteContent = {
     instagramUrl: string;
     tiktokEmbedId: string;
   };
+  // Brand campaigns shown in the marquee above the "Rate Card" heading.
+  // Flattened into two marquee rows by app/ratecard/page.tsx.
+  brandCollabs: {
+    brand: string;
+    // Key into BRAND_PALETTE in app/ratecard/page.tsx — one color per brand.
+    color: "rose" | "purple" | "amber" | "sky";
+    videos: { views: string; url: string }[];
+  }[];
   // Profile photo shown on the biolink home and the rate card hero.
   profileImage: string;
 };
@@ -154,6 +162,51 @@ export const SITE_CONTENT: SiteContent = {
     instagramUrl: "https://www.instagram.com/andienads/",
     tiktokEmbedId: "andienads_real",
   },
+  // Urutan di sini TIDAK menentukan urutan tampil: app/ratecard/page.tsx
+  // membuang yang di bawah 100K, mengurutkan sisanya dari terbesar ke terkecil,
+  // lalu membaginya ke dua baris (indeks genap → baris 1, ganjil → baris 2).
+  // Entri di bawah 100K sengaja tetap disimpan di sini sebagai arsip — ubah
+  // MIN_VIEWS di page.tsx kalau mau ditampilkan lagi.
+  brandCollabs: [
+    {
+      brand: "Makarizo",
+      color: "rose",
+      videos: [
+        { views: "350K++", url: "https://www.tiktok.com/@biqhtirrr/video/7538426088016465208" },
+        { views: "110K++", url: "https://www.tiktok.com/@biqhtirrr/video/7537314173680749829" },
+        { views: "100K++", url: "https://www.tiktok.com/@biqhtirrr/video/7531376976725052677" },
+        { views: "300K++", url: "https://www.tiktok.com/@biqhtirrr/video/7528036425862794502" },
+        { views: "300K++", url: "https://www.tiktok.com/@biqhtirrr/video/7525067008375803192" },
+      ],
+    },
+    {
+      brand: "Mykonos",
+      color: "purple",
+      videos: [
+        { views: "550K++", url: "https://www.tiktok.com/@biqhtirrr/video/7556238569124318475" },
+        { views: "330K++", url: "https://www.tiktok.com/@biqhtirrr/video/7567742345634974983" },
+        { views: "70K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7600769776729722120" },
+      ],
+    },
+    {
+      // Recap Februari → sekarang.
+      brand: "Gloglow",
+      color: "amber",
+      videos: [
+        { views: "400K++", url: "https://www.tiktok.com/@biqhtirrr/video/7603737207215639816" },
+        { views: "300K++", url: "https://www.tiktok.com/@biqhtirrr/video/7604479489992641799" },
+        { views: "100K++", url: "https://www.tiktok.com/@biqhtirrr/video/7613757435043450119" },
+        { views: "50K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7621551051304488200" },
+        { views: "50K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7615612915365743879" },
+        { views: "20K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7644557105403333895" },
+        { views: "20K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7643072253285911815" },
+        { views: "20K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7645299040317459720" },
+        { views: "20K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7622292731347438855" },
+        { views: "20K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7615241725166177554" },
+        { views: "20K++",  url: "https://www.tiktok.com/@biqhtirrr/video/7608935906719911176" },
+      ],
+    },
+  ],
   profileImage: "/image.jpg",
 };
 
