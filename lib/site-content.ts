@@ -18,7 +18,7 @@ export type SiteContent = {
   };
   demographics: {
     gender: { female: number; male: number; others: number };
-    age: { "18-24": number; "25-34": number; "36-55+": number };
+    age: { "18-24": number; "25-34": number; "35-55+": number };
     location: { indonesia: number; others: number };
   };
   packages: {
@@ -64,11 +64,11 @@ export const SITE_CONTENT: SiteContent = {
     handle: "@andienads_real",
     name: "Andien",
     tagline: "TikTok Content Creator & Lifestyle Influencer",
-    followers: "223K",
+    followers: "245K",
     tiktokUrl: "https://www.tiktok.com/@andienads_real?is_from_webapp=1&sender_device=pc",
-    updateDate: "update 19 June 2026 (recap 28 days)",
+    updateDate: "update 12 Desember 2026 (recap 28 days)",
     aboutText1:
-      "Hi, I'm Andien , a TikTok content creator with over 223K followers and 12,7M total likes. I help brands build stronger visibility, credibility, and audience trust through authentic, high-engagement content.",
+      "Hi, I'm Andien , a TikTok content creator with over 245K followers and 13,9M total likes. I help brands build stronger visibility, credibility, and audience trust through authentic, high-engagement content.",
     aboutText2:
       "By collaborating with me, your brand doesn't just get exposure, it gains meaningful connections with a loyal audience that actively engages, remembers, and converts.",
     highlights: [
@@ -78,8 +78,8 @@ export const SITE_CONTENT: SiteContent = {
     ],
   },
   demographics: {
-    gender: { female: 85, male: 14, others: 1 },
-    age: { "18-24": 41.2, "25-34": 43.7, "36-55+": 15.1 },
+    gender: { female: 81, male: 18, others: 1 },
+    age: { "18-24": 38, "25-34": 45.4, "35-55+": 16.6 },
     location: { indonesia: 95.7, others: 4.3 },
   },
   packages: [
@@ -87,7 +87,7 @@ export const SITE_CONTENT: SiteContent = {
       id: "single",
       name: "Single Video",
       subtitle: "Perfect for your brand 🚀",
-      price: "Rp 2.250.000",
+      price: "Rp 1.850.000",
       priceNote: "per video content",
       save: "",
       color: "rose",
@@ -103,7 +103,7 @@ export const SITE_CONTENT: SiteContent = {
       id: "triple",
       name: "Triple Video Package",
       subtitle: "Best value for campaign series",
-      price: "Rp 6.950.000",
+      price: "Rp 5.000.000",
       priceNote: "3 video contents",
       save: "Save Rp 550.000!",
       color: "amber",
@@ -119,7 +119,7 @@ export const SITE_CONTENT: SiteContent = {
       id: "fifth",
       name: "Fifth Video Package",
       subtitle: "Best value for raising your brand awareness",
-      price: "Rp 9.500.000",
+      price: "Rp 7.500.000",
       priceNote: "5 video contents",
       save: "Save Rp 1.750.000!",
       color: "purple",
@@ -144,10 +144,10 @@ export const SITE_CONTENT: SiteContent = {
     },
   ],
   analytics: {
-    overviewImage: "/uploads/ov19june.png",
-    audienceImage: "/uploads/au19june.png",
-    monthlyViews: "3.5M++",
-    monthlyLikes: "200K++",
+    overviewImage: "/uploads/overview-dec-2026.png",
+    audienceImage: "/uploads/viewer-dec-2026.png",
+    monthlyViews: "2.6M++",
+    monthlyLikes: "68K++",
     femaleAudience: "85%",
     primaryAge: "25-34",
     topVideos: [
