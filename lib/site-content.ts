@@ -148,7 +148,7 @@ export const SITE_CONTENT: SiteContent = {
     audienceImage: "/uploads/viewer-dec-2026.png",
     monthlyViews: "2.6M++",
     monthlyLikes: "68K++",
-    femaleAudience: "85%",
+    femaleAudience: "81%",
     primaryAge: "25-34",
     topVideos: [
       { image: "/11m.jpg", title: "Most View Content", views: "11M+ Views", likes: "541K Likes" },
