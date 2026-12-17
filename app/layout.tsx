@@ -2,9 +2,11 @@
 
 import "./globals.css";
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 
 const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
+// Display serif for headings and big numbers; pages use it via var(--font-fraunces).
+const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap" });
 
 export const metadata: Metadata = {
   title: "andienads_real – TikTok Influencer & KOL Ratecard | Brand Collaboration Indonesia",
@@ -113,7 +115,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={plusJakartaSans.className}>
+      <body className={`${plusJakartaSans.className} ${fraunces.variable}`}>
         {children}
         <script async src="https://www.tiktok.com/embed.js"></script>
       </body>

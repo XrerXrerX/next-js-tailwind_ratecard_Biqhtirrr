@@ -75,11 +75,23 @@ should stay gone).
 - Both pages style components with **inline `style={{}}` objects** and the shared
   theme object `T` (from `lib/site-content.ts`), not Tailwind utility classes. Match
   that style when editing.
-- `app/page.tsx` (biolink) is a `"use client"` component (the Copy-email button uses
-  `useState` for the toast). Hover is handled by a small inline `<style>` block
-  (`.biolink-btn`).
-- `app/ratecard/page.tsx` is a `"use client"` component (uses `useState`/`useEffect`
-  for scroll state, the email-copy button, and the image modal).
+- `app/page.tsx` (biolink) is a `"use client"` component (Copy-email button + toast
+  use `useState`). Hover/press motion and keyframes live in its inline `<style>` block
+  (`.bl-*` classes).
+- `app/ratecard/page.tsx` is a `"use client"` single-page app with three views,
+  switched by URL hash: `#home` (hero, trusted brands, why brands book),
+  `#analytics` (last 28 days + evidence screenshots) and `#ratecard` (packages).
+  Every view ends with the same shared bottom (Who's watching + top content,
+  Let's work together, footer). Desktop has the tabs in the header; below 760px
+  they move to a bottom tab bar with a Book button. It also has: count-up numbers, hero photo
+  tilt, audience tabs, package selection (feeds the WhatsApp "Book" message),
+  tap-to-enlarge analytics screenshots, email copy. Keyframes, hover states and the
+  responsive rules live in its `CSS` string (`.rc-*` classes). Below 760px the phone
+  layout applies: `.d-only` elements hide, `.m-only` elements show (both rendered in
+  the HTML, so there is no layout flash). Every animation stops under
+  `prefers-reduced-motion`.
+- Fonts: Plus Jakarta Sans (body) and Fraunces (display, `var(--font-fraunces)`), both
+  via `next/font/google` in `app/layout.tsx`.
 - Images live in `public/`; reference them with a root-relative path (`/foo.png`).
 - After content/markup changes, run `npm run build` to catch type errors before
   deploying.

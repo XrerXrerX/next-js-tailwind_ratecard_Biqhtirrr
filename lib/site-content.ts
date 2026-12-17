@@ -10,6 +10,11 @@ export type SiteContent = {
     name: string;
     tagline: string;
     followers: string;
+    // Hero headline on /ratecard: plain part + the pink italic accent after it.
+    headline: string;
+    headlineAccent: string;
+    totalLikes: string;
+    avgViews: string;
     tiktokUrl: string;
     updateDate: string;
     aboutText1: string;
@@ -39,6 +44,9 @@ export type SiteContent = {
     monthlyLikes: string;
     femaleAudience: string;
     primaryAge: string;
+    // One-line summary under each analytics screenshot ("Analytics evidence").
+    overviewCaption: string;
+    audienceCaption: string;
     topVideos: { image: string; title: string; views: string; likes: string }[];
   };
   contact: {
@@ -65,6 +73,10 @@ export const SITE_CONTENT: SiteContent = {
     name: "Andien",
     tagline: "TikTok Content Creator & Lifestyle Influencer",
     followers: "245K",
+    headline: "Beauty & lifestyle stories your audience",
+    headlineAccent: "actually trusts.",
+    totalLikes: "13,9M",
+    avgViews: "~100K",
     tiktokUrl: "https://www.tiktok.com/@andienads_real?is_from_webapp=1&sender_device=pc",
     updateDate: "update 12 Desember 2026 (recap 28 days)",
     aboutText1:
@@ -150,6 +162,8 @@ export const SITE_CONTENT: SiteContent = {
     monthlyLikes: "68K++",
     femaleAudience: "81%",
     primaryAge: "25-34",
+    overviewCaption: "2.6M video views · 68.7K likes · 90.8% from For You",
+    audienceCaption: "1.2M total viewers · 486K new viewers · 81% female",
     topVideos: [
       { image: "/11m.jpg", title: "Most View Content", views: "11M+ Views", likes: "541K Likes" },
       { image: "/48m.jpg", title: "second Most View Content", views: "4.8M+ Views", likes: "174K Likes" },
@@ -207,22 +221,36 @@ export const SITE_CONTENT: SiteContent = {
       ],
     },
   ],
-  profileImage: "/image.jpg",
+  profileImage: "/image2.jpg",
 };
 
 // ─── Theme palette ──────────────────────────────────────────────────────────────
+// "Soft blush" palette shared by both pages. Text colors are picked to keep
+// at least 4.5:1 contrast on their backgrounds; check contrast if you change them.
 
 export const T = {
-  primary: "#ec4899",
-  primaryDark: "#be185d",
-  accent: "#f9a8d4",
-  accentDark: "#db2777",
-  text: "#831843",
-  textMuted: "#9d6b85",
-  surface: "#ffffff",
-  border: "#fce7f3",
-  chip1: "#fce7f3",
-  chip1Text: "#be185d",
-  chip2: "#fef3f7",
-  chip2Text: "#9d2466",
+  bg: "#FFF6F9", // page background
+  surface: "#FFFFFF", // cards
+  surfaceTint: "#FFF0F5", // tab track, selection bar
+  ink: "#4A1530", // headings + body text, dark sections
+  inkSoft: "#7D3F5C", // paragraphs
+  muted: "#8A4D69", // labels, captions
+  rose: "#C2306A", // primary buttons, accents
+  roseText: "#B82A62", // pink text on light backgrounds
+  roseDeep: "#9E2357", // "Save" badge text
+  blush: "#FCE4EE", // chips, icon tiles
+  blush2: "#F8C9DA", // pink text on dark sections
+  border: "#F6D3E1", // card borders
+  line: "#F6D9E5", // section dividers
+  line2: "#F3CFDD", // stat dividers
+  borderStrong: "#F0B8CE", // outline buttons
+  barTrack: "#FCE9F1",
+  barSoft: "#F0A9C6",
+  lilac: "#EFE4FB",
+  lilacText: "#5B3A8C",
+  glowPink: "#F9CFE0", // soft background blobs
+  glowLilac: "#ECDDFB",
+  purple: "#6E46A8",
+  plum: "#A8456F",
+  sky: "#3D6E9E",
 };
